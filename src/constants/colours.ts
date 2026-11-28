@@ -11,4 +11,5 @@ export const Colours = {
     LOADING : '#B59410',
     loadtext : '#8e8e93',
     banner : '#DCD0C7',
+    hariIni : '#3A2820'
 }
