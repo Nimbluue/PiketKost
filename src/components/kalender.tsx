@@ -1,6 +1,6 @@
-import { View, Text, Pressable } from 'react-native';
-import { Colours } from '../constants/colours';
 import { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { Colours } from '../constants/colours';
 
 const NAMA_HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',

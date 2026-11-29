@@ -1,23 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider, Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
-import { useFonts } from 'expo-font';
+
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { TugasProvider } from '../data/tugas-context';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  const [fontss] = useFonts({
+
+  const [fontSiap] = useFonts({
+    'Fredoka-Light': require('../../assets/fonts/Fredoka-Light.ttf'),
     'Fredoka-Medium': require('../../assets/fonts/Fredoka-Medium.ttf'),
-  })
-  if (!fontss) {
-    return null;
-  }
+    'Fredoka-SemiBold': require('../../assets/fonts/Fredoka-SemiBold.ttf'),
+  });
+
+  if (!fontSiap) return null;
+
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+      <TugasProvider>
+        <AnimatedSplashOverlay />
+        <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+      </TugasProvider>
     </ThemeProvider>
   );
 }

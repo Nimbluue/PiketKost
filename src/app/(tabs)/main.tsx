@@ -1,73 +1,61 @@
-import {StyleSheet, View, Image, Text, ScrollView} from 'react-native';
-import {useRef, useEffect} from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {Colours} from '../../../src/constants/colours';
-import { router, useRouter } from 'expo-router';
-import Kalender from '@/components/kalender';
-import { useState } from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import Banner from '../../components/banner';
+import Kalender from '../../components/kalender';
 import TugasKartu from '../../components/tugas-kartu';
-import { DAFTAR_TUGAS } from '../../data/tugas';
+import { Colours } from '../../constants/colours';
+import { jatuhHariIni } from '../../data/tugas';
+import { useTugas } from '../../data/tugas-context';
 
-export default function Main(){
-    const router = useRouter();
-    const insets = useSafeAreaInsets();
+export default function Main() {
+  const { tugas, sudahSelesai, toggleSelesai } = useTugas();
 
-    const [selesai, setSelesai] = useState<number[]>([]);
+  const piketHariIni = tugas
+    .filter(t => jatuhHariIni(t))
+    .sort((a, b) => a.jam.localeCompare(b.jam));
 
-    function toggle(id: number) {
-    setSelesai(lama =>
-        lama.includes(id) ? lama.filter(x => x !== id) : [...lama, id]
-    );
-    }
-
-    return(
-    <View style={{
-        flex : 1,
-        backgroundColor : Colours.background,
-        }}>
-        
-        <View style={{ //BANNER+LOGO
-            paddingTop: insets.top + 16,
-            paddingBottom: 16,
-            width : '100%',
-            height : 132,
-            backgroundColor : Colours.banner,
-            justifyContent : 'center',
-            alignItems : 'center',
-        }}>
-            <Image source={require('../../../assets/images/LOGO-HORIZONTOL.png')} 
-            style={{width : '100%', height : '100%', resizeMode : 'center'}} /> 
-        </View>
-
-        <Text style={{
-            marginTop : 16,
-            fontSize : 32,
-            fontFamily : 'Fredoka-Medium',
-            color : Colours.ftitle,
+  return (
+    <View style={{ flex: 1, backgroundColor: Colours.background }}>
+      <Banner />
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 140 }}>
+        <Text
+          style={{
+            fontFamily: 'Fredoka-Medium',
+            fontSize: 22,
             textAlign: 'center',
-            }}>
-            Kalender Piket
+            color: Colours.textinbutton,
+            marginBottom: 10,
+          }}>
+          Kalender Piket
         </Text>
 
-        <View style={{ width:'100%', paddingHorizontal: 16, marginTop:16, opacity:0.5 }}>
-            <Kalender/>
-        </View>
-        
-        <View style={{ paddingHorizontal:16, marginTop:16, flex:1}}>
-            <Text style={{ fontFamily: 'Fredoka-Medium', fontSize: 28, color : Colours.ftitle}}>Piket Hari Ini :</Text>
-            <ScrollView>
-            {DAFTAR_TUGAS.map(t => (
-            <TugasKartu 
-                key={t.id}
-                nama={t.nama}
-                selesai={selesai.includes(t.id)}
-                onToggle={() => toggle(t.id)}
-            />
-            ))}
-            </ScrollView>
-        </View>
+        <Kalender />
 
+        <Text
+          style={{
+            fontFamily: 'Fredoka-Medium',
+            color: Colours.textinbutton,
+            marginTop: 16,
+            marginBottom: 8,
+          }}>
+          Piket Hari Ini :
+        </Text>
+
+        {piketHariIni.length === 0 && (
+          <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton }}>
+            Tidak ada piket hari ini.
+          </Text>
+        )}
+
+        {piketHariIni.map(t => (
+          <TugasKartu
+            key={t.id}
+            nama={t.nama}
+            jam={t.jam}
+            selesai={sudahSelesai(t.id)}
+            onToggle={() => toggleSelesai(t.id)}
+          />
+        ))}
+      </ScrollView>
     </View>
-    
-
-);}
+  );
+}

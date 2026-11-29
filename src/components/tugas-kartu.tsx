@@ -1,13 +1,14 @@
-import { View, Text, Pressable } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Colours } from '../constants/colours';
 
 type Props = {
   nama: string;
+  jam?: string;
   selesai: boolean;
   onToggle: () => void;
 };
 
-export default function TugasKartu({ nama, selesai, onToggle }: Props) {
+export default function TugasKartu({ nama, jam, selesai, onToggle }: Props) {
   return (
     <Pressable
       onPress={onToggle}
@@ -20,11 +21,14 @@ export default function TugasKartu({ nama, selesai, onToggle }: Props) {
         padding: 16,
         marginBottom: 8,
       }}>
-
-      <Text style={{ fontFamily: 'Fredoka-Medium', fontSize: 20,color: Colours.textinbutton }}>
-        {nama}
-      </Text>
-
+      <View>
+        <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton }}>{nama}</Text>
+        {jam && (
+          <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton, fontSize: 12 }}>
+            {jam}
+          </Text>
+        )}
+      </View>
       <View
         style={{
           width: 24,
@@ -38,7 +42,6 @@ export default function TugasKartu({ nama, selesai, onToggle }: Props) {
         }}>
         {selesai && <Text style={{ color: Colours.textinbutton }}>✓</Text>}
       </View>
-
     </Pressable>
   );
 }
