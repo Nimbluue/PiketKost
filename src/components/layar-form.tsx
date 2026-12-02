@@ -10,7 +10,7 @@ export default function LayarForm({ judul, children }: { judul: string; children
   return (
     <View style={{ flex: 1, backgroundColor: Colours.background, paddingTop: insets.top + 8 }}>
       <Pressable onPress={() => router.back()} style={{ padding: 16 }}>
-        <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton }}>‹ Kembali</Text>
+        <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.backarrow }}>‹ Kembali</Text>
       </Pressable>
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }}
@@ -18,9 +18,9 @@ export default function LayarForm({ judul, children }: { judul: string; children
         <Text
           style={{
             fontFamily: 'Fredoka-SemiBold',
-            fontSize: 22,
+            fontSize: 32,
             textAlign: 'center',
-            color: Colours.textinbutton,
+            color: Colours.ftitle,
             marginBottom: 20,
           }}>
           {judul}

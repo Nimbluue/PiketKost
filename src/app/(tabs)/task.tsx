@@ -23,9 +23,9 @@ export default function Task() {
         <Text
           style={{
             fontFamily: 'Fredoka-Medium',
-            fontSize: 22,
+            fontSize:32,
             textAlign: 'center',
-            color: Colours.textinbutton,
+            color: Colours.ftitle,
             marginBottom: 14,
           }}>
           Task Added
@@ -50,11 +50,11 @@ export default function Task() {
           width: 56,
           height: 56,
           borderRadius: 28,
-          backgroundColor: Colours.buttontext,
+          backgroundColor: Colours.addtaskbutton,
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Text style={{ color: Colours.buttontext, fontSize: 32, lineHeight: 36 }}>+</Text>
+        <Text style={{ color: Colours.textinbutton, fontSize: 32, lineHeight: 36 }}>+</Text>
       </Pressable>
     </View>
   );

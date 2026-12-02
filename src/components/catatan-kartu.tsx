@@ -30,11 +30,11 @@ export default function CatatanKartu({ nama, baris, onLongPress }: Props) {
         }}
       />
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.buttontext }}>{nama}</Text>
+        <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, fontSize : 16 }}>{nama}</Text>
         {baris.map((b, i) => (
           <Text
             key={i}
-            style={{ fontFamily: 'Fredoka-Light', color: Colours.buttontext, fontSize: 12 }}>
+            style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton, fontSize: 12 }}>
             {b}
           </Text>
         ))}

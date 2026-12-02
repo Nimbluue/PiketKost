@@ -20,9 +20,9 @@ export default function Main() {
         <Text
           style={{
             fontFamily: 'Fredoka-Medium',
-            fontSize: 22,
+            fontSize: 32,
             textAlign: 'center',
-            color: Colours.textinbutton,
+            color: Colours.ftitle,
             marginBottom: 10,
           }}>
           Kalender Piket
@@ -33,7 +33,8 @@ export default function Main() {
         <Text
           style={{
             fontFamily: 'Fredoka-Medium',
-            color: Colours.textinbutton,
+            fontSize: 28,
+            color: Colours.ftitle,
             marginTop: 16,
             marginBottom: 8,
           }}>

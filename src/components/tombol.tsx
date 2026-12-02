@@ -8,7 +8,7 @@ export default function Tombol({ label, onPress, aktif = true }: Props) {
     <Pressable
       onPress={onPress}
       style={{
-        backgroundColor: aktif ? Colours.buttontext : Colours.inpplace,
+        backgroundColor: aktif ? Colours.buttontext : Colours.buttontext,
         borderRadius: 12,
         paddingVertical: 14,
         alignItems: 'center',
@@ -17,7 +17,7 @@ export default function Tombol({ label, onPress, aktif = true }: Props) {
       <Text
         style={{
           fontFamily: 'Fredoka-Medium',
-          color: aktif ? Colours.buttontext : Colours.textinbutton,
+          color: aktif ? Colours.textinbutton : Colours.textinbutton,
         }}>
         {label}
       </Text>

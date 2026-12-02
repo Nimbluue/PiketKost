@@ -15,11 +15,11 @@ const PILIHAN: { jenis: Jenis; label: string }[] = [
 const HARI_SINGKAT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 
 const gayaInput = {
-  backgroundColor: Colours.inpplace,
+  backgroundColor: Colours.inputbox,
   borderRadius: 10,
   padding: 12,
   fontFamily: 'Fredoka-Light',
-  color: Colours.textinbutton,
+  color: Colours.inpplace,
   textAlign: 'center' as const,
 };
 
@@ -64,7 +64,7 @@ export default function Ingatan() {
 
   return (
     <LayarForm judul="Diingatin Seberapa Sering?">
-      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton, textAlign: 'center', marginBottom: 16 }}>
+      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.ftitle, textAlign: 'center', marginBottom: 16, fontSize: 16 }}>
         {nama}
       </Text>
 
@@ -79,7 +79,9 @@ export default function Ingatan() {
 
       {jenis === 'mingguan' && (
         <>
-          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, marginVertical: 8 }}>Hari</Text>
+          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8, fontSize: 16 }}>
+            Hari
+          </Text>
           <Text style={{ flexDirection: 'row' }}>
             {HARI_SINGKAT.map((nm, i) => (
               <Text
@@ -87,7 +89,7 @@ export default function Ingatan() {
                 onPress={() => toggleHari(i)}
                 style={{
                   fontFamily: 'Fredoka-Medium',
-                  color: hari.includes(i) ? Colours.textinbutton : '#999',
+                  color: hari.includes(i) ? Colours.ftitle : '#999',
                   fontSize: 18,
                 }}>
                 {nm}
@@ -100,7 +102,7 @@ export default function Ingatan() {
 
       {jenis === 'bulanan' && (
         <>
-          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, marginVertical: 8 }}>
+          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8, fontSize: 16 }}>
             Tanggal
           </Text>
           <TextInput
@@ -115,7 +117,9 @@ export default function Ingatan() {
         </>
       )}
 
-      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, marginVertical: 8 }}>Jam</Text>
+      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8, fontSize: 16 }}>
+        Jam
+      </Text>
       <TextInput
         value={jam}
         onChangeText={setJam}

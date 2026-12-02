@@ -16,17 +16,17 @@ export default function Setting() {
         style={{ width: 200, height: 200 }}
         resizeMode="contain"
       />
-      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, marginTop: 4 }}>v.1.0</Text>
+      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginTop: 4 }}>v.1.0</Text>
 
-      <Text style={{ fontFamily: 'Fredoka-SemiBold', fontSize: 18, color: Colours.textinbutton, marginTop: 28 }}>
+      <Text style={{ fontFamily: 'Fredoka-SemiBold', fontSize: 18, color: Colours.ftitle, marginTop: 28 }}>
         About Us
       </Text>
-      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton }}>Just myself and VSCode</Text>
+      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.ftitle }}>Just myself and VSCode</Text>
 
-      <Text style={{ fontFamily: 'Fredoka-SemiBold', fontSize: 18, color: Colours.textinbutton, marginTop: 20 }}>
+      <Text style={{ fontFamily: 'Fredoka-SemiBold', fontSize: 18, color: Colours.ftitle, marginTop: 20 }}>
         Email
       </Text>
-      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton }}>piketkost@ducrunch.my.id</Text>
+      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.ftitle }}>piketkost@ducrunch.my.id</Text>
     </View>
   );
 }

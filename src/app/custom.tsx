@@ -11,34 +11,34 @@ export default function Custom() {
 
   return (
     <LayarForm judul="Custom">
-      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, marginBottom: 6 }}>Nama</Text>
+      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginBottom: 6 }}>Nama</Text>
       <TextInput
         value={nama}
         onChangeText={setNama}
         placeholder="Contoh: Lipat Baju"
         placeholderTextColor="#999"
         style={{
-          backgroundColor: Colours.inpplace,
+          backgroundColor: Colours.inputbox,
           borderRadius: 10,
           padding: 12,
           fontFamily: 'Fredoka-Light',
-          color: Colours.textinbutton,
+          color: Colours.ftitle,
           marginBottom: 18,
         }}
       />
 
-      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.textinbutton, marginBottom: 6 }}>
+      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginBottom: 6 }}>
         Icon (opsional)
       </Text>
       <View
         style={{
-          backgroundColor: Colours.inpplace,
+          backgroundColor: Colours.inputbox,
           borderRadius: 10,
           padding: 12,
           marginBottom: 24,
           opacity: 0.6,
         }}>
-        <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.textinbutton }}>
+        <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.ftitle }}>
           Unggah ikon (segera hadir)
         </Text>
       </View>

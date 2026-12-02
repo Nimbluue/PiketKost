@@ -60,11 +60,12 @@ export default function Kalender() {
             key={i}
             style={{
               width: '14.285%',
-              aspectRatio: 1,
+              aspectRatio: 0.9,
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor:
                 adalahBulanIni && t === hariIni ? Colours.hariIni : 'transparent',
+              opacity: adalahBulanIni && t === hariIni ? 0.5 : 1,
             }}>
             <Text style={{fontFamily:'Fredoka-Light'}}>{t}</Text>
           </View>
