@@ -1,10 +1,10 @@
-import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Text, TextInput } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import LayarForm from '../components/layar-form';
 import Tombol from '../components/tombol';
 import { Colours } from '../constants/colours';
-import { Jenis } from '../data/tugas';
+import { Jenis, Tugas } from '../data/tugas';
 import { useTugas } from '../data/tugas-context';
 
 const PILIHAN: { jenis: Jenis; label: string }[] = [
@@ -24,17 +24,23 @@ const gayaInput = {
 };
 
 export default function Ingatan() {
-  const { nama } = useLocalSearchParams<{ nama: string }>();
-  const { tambahTugas } = useTugas();
+  const { nama, id } = useLocalSearchParams<{ nama?: string; id?: string }>();
+  const { tugas, tambahTugas, ubahTugas } = useTugas();
 
-  const [jenis, setJenis] = useState<Jenis>('harian');
-  const [hari, setHari] = useState<number[]>([]);
-  const [tanggal, setTanggal] = useState('');
+  // Mode edit kalau ada id, mode tambah kalau tidak
+  const lama = tugas.find(t => String(t.id) === id);
+  const [jamAwal, menitAwal] = (lama?.jam ?? '').split(':');
+
+  const [jenis, setJenis] = useState<Jenis>(lama?.jenis ?? 'harian');
+  const [hari, setHari] = useState<number[]>(lama?.hari ?? []);
+  const [tanggal, setTanggal] = useState(lama?.tanggal ? String(lama.tanggal) : '');
   const [jam, setJam] = useState('');
   const [menit, setMenit] = useState('');
 
+  const namaTugas = lama?.nama ?? nama ?? 'Tugas';
+
   function toggleHari(h: number) {
-    setHari(lama => (lama.includes(h) ? lama.filter(x => x !== h) : [...lama, h]));
+    setHari(sebelum => (sebelum.includes(h) ? sebelum.filter(x => x !== h) : [...sebelum, h]));
   }
 
   function simpan() {
@@ -51,21 +57,30 @@ export default function Ingatan() {
       return Alert.alert('Tanggal belum benar', 'Isi tanggal 1-31.');
     }
 
-    tambahTugas({
-      nama: nama ?? 'Tugas',
+    const data: Omit<Tugas, 'id'> = {
+      nama: namaTugas,
       jenis,
       hari: jenis === 'mingguan' ? [...hari].sort() : undefined,
       tanggal: jenis === 'bulanan' ? tgl : undefined,
       jam: `${String(j).padStart(2, '0')}:${String(m).padStart(2, '0')}`,
-    });
+    };
+
+    if (lama) ubahTugas(lama.id, data);
+    else tambahTugas(data);
 
     router.replace('/task');
   }
 
   return (
-    <LayarForm judul="Diingatin Seberapa Sering?">
-      <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.ftitle, textAlign: 'center', marginBottom: 16, fontSize: 16 }}>
-        {nama}
+    <LayarForm judul={lama ? 'Edit Jadwal' : 'Diingatin Seberapa Sering?'}>
+      <Text
+        style={{
+          fontFamily: 'Fredoka-Light',
+          color: Colours.ftitle,
+          textAlign: 'center',
+          marginBottom: 16,
+        }}>
+        {namaTugas}
       </Text>
 
       {PILIHAN.map(p => (
@@ -79,10 +94,10 @@ export default function Ingatan() {
 
       {jenis === 'mingguan' && (
         <>
-          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8, fontSize: 16 }}>
+          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8 }}>
             Hari
           </Text>
-          <Text style={{ flexDirection: 'row' }}>
+          <Text>
             {HARI_SINGKAT.map((nm, i) => (
               <Text
                 key={nm}
@@ -102,7 +117,7 @@ export default function Ingatan() {
 
       {jenis === 'bulanan' && (
         <>
-          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8, fontSize: 16 }}>
+          <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8 }}>
             Tanggal
           </Text>
           <TextInput
@@ -117,7 +132,7 @@ export default function Ingatan() {
         </>
       )}
 
-      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8, fontSize: 16 }}>
+      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginVertical: 8 }}>
         Jam
       </Text>
       <TextInput

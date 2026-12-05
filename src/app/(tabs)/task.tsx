@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import Banner from '../../components/banner';
 import CatatanKartu from '../../components/catatan-kartu';
 import { Colours } from '../../constants/colours';
@@ -9,10 +9,14 @@ import { useTugas } from '../../data/tugas-context';
 export default function Task() {
   const { tugas, hapusTugas } = useTugas();
 
-  function konfirmasiHapus(id: number, nama: string) {
-    Alert.alert('Hapus tugas', `Hapus "${nama}"?`, [
-      { text: 'Batal', style: 'cancel' },
+  function tampilkanPilihan(id: number, nama: string) {
+    Alert.alert(nama, 'Mau diapakan tugas ini?', [
+      {
+        text: 'Edit',
+        onPress: () => router.push({ pathname: '/ingatan', params: { id: String(id) } }),
+      },
       { text: 'Hapus', style: 'destructive', onPress: () => hapusTugas(id) },
+      { text: 'Batal', style: 'cancel' },
     ]);
   }
 
@@ -23,7 +27,7 @@ export default function Task() {
         <Text
           style={{
             fontFamily: 'Fredoka-Medium',
-            fontSize:32,
+            fontSize: 32,
             textAlign: 'center',
             color: Colours.ftitle,
             marginBottom: 14,
@@ -36,7 +40,7 @@ export default function Task() {
             key={t.id}
             nama={t.nama}
             baris={jadwalKeBaris(t)}
-            onLongPress={() => konfirmasiHapus(t.id, t.nama)}
+            onLongPress={() => tampilkanPilihan(t.id, t.nama)}
           />
         ))}
       </ScrollView>

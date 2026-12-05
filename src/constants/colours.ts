@@ -13,4 +13,7 @@ export const Colours = {
     banner : '#DCD0C7',
     hariIni : '#3A2820',
     addtaskbutton : '#0BA08E',
+    navBg: '#FFFFFF',
+    navAktif: '#D6EBE3',
+    navIkon: '#0F8A6B',
 }

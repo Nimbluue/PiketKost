@@ -7,6 +7,7 @@ type TugasBaru = Omit<Tugas, 'id'>;
 type Konteks = {
   tugas: Tugas[];
   tambahTugas: (t: TugasBaru) => void;
+  ubahTugas: (id: number, data: TugasBaru) => void;
   hapusTugas: (id: number) => void;
   sudahSelesai: (id: number) => boolean;
   toggleSelesai: (id: number) => void;
@@ -19,7 +20,6 @@ export function TugasProvider({ children }: { children: ReactNode }) {
   const [selesai, setSelesai] = useState<string[]>([]);
   const [siap, setSiap] = useState(false);
 
-  // Baca data tersimpan saat app dibuka
   useEffect(() => {
     (async () => {
       try {
@@ -34,7 +34,6 @@ export function TugasProvider({ children }: { children: ReactNode }) {
     })();
   }, []);
 
-  // Simpan setiap kali berubah (setelah pembacaan awal selesai)
   useEffect(() => {
     if (siap) AsyncStorage.setItem('tugas', JSON.stringify(tugas));
   }, [tugas, siap]);
@@ -45,6 +44,10 @@ export function TugasProvider({ children }: { children: ReactNode }) {
 
   function tambahTugas(t: TugasBaru) {
     setTugas(lama => [...lama, { ...t, id: Date.now() }]);
+  }
+
+  function ubahTugas(id: number, data: TugasBaru) {
+    setTugas(lama => lama.map(t => (t.id === id ? { ...data, id } : t)));
   }
 
   function hapusTugas(id: number) {
@@ -64,7 +67,7 @@ export function TugasProvider({ children }: { children: ReactNode }) {
 
   return (
     <TugasContext.Provider
-      value={{ tugas, tambahTugas, hapusTugas, sudahSelesai, toggleSelesai }}>
+      value={{ tugas, tambahTugas, ubahTugas, hapusTugas, sudahSelesai, toggleSelesai }}>
       {children}
     </TugasContext.Provider>
   );
