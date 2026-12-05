@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { jadwalkanSemua, siapkanNotifikasi } from './notifikasi';
 import { DATA_AWAL, kunciHari, Tugas } from './tugas';
 
 type TugasBaru = Omit<Tugas, 'id'>;
@@ -41,6 +42,19 @@ export function TugasProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (siap) AsyncStorage.setItem('selesai', JSON.stringify(selesai));
   }, [selesai, siap]);
+
+  // Jadwalkan ulang notifikasi setiap daftar tugas berubah
+  useEffect(() => {
+    if (!siap) return;
+    (async () => {
+      try {
+        const diizinkan = await siapkanNotifikasi();
+        if (diizinkan) await jadwalkanSemua(tugas);
+      } catch (e) {
+        console.log('gagal jadwalkan notifikasi', e);
+      }
+    })();
+  }, [tugas, siap]);
 
   function tambahTugas(t: TugasBaru) {
     setTugas(lama => [...lama, { ...t, id: Date.now() }]);
