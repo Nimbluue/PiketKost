@@ -1,5 +1,6 @@
 import { Image, Text, View } from 'react-native';
 import { Colours } from '../../constants/colours';
+import Constants from 'expo-constants';
 
 export default function Setting() {
   return (
@@ -16,7 +17,7 @@ export default function Setting() {
         style={{ width: 200, height: 200 }}
         resizeMode="contain"
       />
-      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginTop: 4 }}>v.1.0</Text>
+      <Text style={{ fontFamily: 'Fredoka-Medium', color: Colours.ftitle, marginTop: 4 }}>v.{Constants.expoConfig?.version}</Text>
 
       <Text style={{ fontFamily: 'Fredoka-SemiBold', fontSize: 18, color: Colours.ftitle, marginTop: 28 }}>
         About Us

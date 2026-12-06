@@ -79,6 +79,8 @@ export function TugasProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  if (!siap) return null;
+  
   return (
     <TugasContext.Provider
       value={{ tugas, tambahTugas, ubahTugas, hapusTugas, sudahSelesai, toggleSelesai }}>

@@ -35,6 +35,12 @@ export default function Task() {
           Task Added
         </Text>
 
+        {tugas.length === 0 && (
+        <Text style={{ fontFamily: 'Fredoka-Light', color: Colours.loadtext, textAlign: 'center' }}>
+          Belum ada tugas. Tekan + untuk menambah.
+        </Text>
+        )}
+
         {tugas.map(t => (
           <CatatanKartu
             key={t.id}
